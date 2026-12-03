@@ -25,7 +25,7 @@ def parse_float_tuple(s):
             raise argparse.ArgumentTypeError("Range must have exactly two values (min,max).")
         return float(parts[0]), float(parts[1])
     except ValueError:
-        raise argparse.ArgumentTypeError("Range values must be floats (e.g., 0.1,1.8).")
+        raise argparse.ArgumentTypeError("Range values must be floats (e.g., 0.2,1.8).")
 
 def set_env(seed):
     random.seed(seed)
@@ -87,8 +87,8 @@ def train(model, train_loader, val_loader, device, criterion, optimizer, args, f
                     f'val_f1={(val_f1 * 100):.2f}, val_auc={(val_auc * 100):.2f}, '
                     f'val_sen={(val_sen * 100):.2f}, val_spe={(val_spe * 100):.2f}')
 
-        if val_acc > best:
-            best = val_acc
+        if val_auc > best:
+            best = val_auc
             patience_cnt = 0
             torch.save(model.state_dict(), ckpt_path)
         else:
@@ -267,7 +267,7 @@ if __name__ == '__main__':
     parser.add_argument('--lamba2', type=float, default=1,
                         help='Pool selection, mean, max, attention, et al.')
     #------------------------------dataset--------------------------------------
-    parser.add_argument('--path', type=str, default='E:/baselineplace/LateraBand-main/dataset/abide.npy',
+    parser.add_argument('--path', type=str, default='',
                         help='Path to the dataset file.')
 
     args = parser.parse_args()

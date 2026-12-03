@@ -174,16 +174,16 @@ features, adj, labels = dataset_obj.get_data()
 ### Main Training
 
 ```bash
-python train.py \
-  --path ../dataset/aal.npy \
+python source/train.py \
+  --path /home/yejiazhen/workplace/dataset/ABIDE/abide.npy \
   --hidden 32 \
   --encoder BSTEncoder \
   --pool_type attention \
   --num_scales 3 \
-  --mu_range (0.2,1.8) \
+  --mu_range 0.2,1.8 \
   --sigma_val 0.59 \
   --lamba1 0.9 \
-  --lamba2 1.0 \
+  --lamba2 1.0
 ```
 
 This step:
